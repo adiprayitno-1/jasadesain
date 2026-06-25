@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jasa Desain Grafis Modern</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Lightbox Modal */
+    #lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    #lightbox.active {
+      display: flex;
+    }
+    #lightboxImg {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+    #lightboxClose {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 2.5rem;
+      color: #fff;
+      cursor: pointer;
+      line-height: 1;
+      user-select: none;
+      transition: color 0.2s;
+    }
+    #lightboxClose:hover {
+      color: #f87171;
+    }
+    .portfolio-img {
+      cursor: zoom-in;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .portfolio-img:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- HERO -->
+<section class="relative text-white">
+
+  <!-- Background Image -->
+  <div class="absolute inset-0">
+    <img src="images/logo3.jpg" class="w-full h-full object-cover">
+  </div>
+
+  <!-- Overlay biar teks tetap jelas -->
+  <div class="absolute inset-0 bg-black/50"></div>
+
+  <!-- Content -->
+  <div class="relative max-w-6xl mx-auto px-6 py-24 text-center">
+    
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">
+      Jasa Desain Grafis Profesional
+    </h1>
+
+    <p class="text-lg md:text-xl mb-8">
+      Logo • Banner • Poster • Branding UMKM • Social Media Design
+    </p>
+
+    <a href="https://wa.me/6285147245240?text=Halo%20saya%20ingin%20order%20jasa%20desain%20grafis"
+       class="bg-white text-indigo-600 font-semibold px-6 py-3 rounded-full shadow-lg hover:bg-gray-100 hover:scale-105 hover:shadow-xl transition duration-300">
+       Pesan via WhatsApp
+     </a>
+
+  </div>
+</section>
+
+  <!-- SERVICES -->
+  <section class="py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-12">Layanan Kami</h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="group bg-white p-6 rounded-2xl shadow hover:shadow-xl hover:bg-indigo-600 hover:text-white transition duration-300">
+          <h3 class="text-xl font-semibold mb-2 group-hover:text-white">Desain Logo</h3>
+          <p class="text-gray-600 group-hover:text-indigo-100">Logo profesional, modern, dan sesuai identitas brand Anda.</p>
+        </div>
+
+        <div class="group bg-white p-6 rounded-2xl shadow hover:shadow-xl hover:bg-indigo-600 hover:text-white transition duration-300">
+          <h3 class="text-xl font-semibold mb-2 group-hover:text-white">Desain Sosial Media</h3>
+          <p class="text-gray-600 group-hover:text-indigo-100">Konten Instagram, TikTok, dan Facebook yang menarik perhatian.</p>
+        </div>
+
+        <div class="group bg-white p-6 rounded-2xl shadow hover:shadow-xl hover:bg-indigo-600 hover:text-white transition duration-300">
+          <h3 class="text-xl font-semibold mb-2 group-hover:text-white">Banner & Poster</h3>
+          <p class="text-gray-600 group-hover:text-indigo-100">Desain promosi bisnis yang meningkatkan penjualan Anda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="py-20 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-12">Portofolio</h2>
+
+      <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+       <div class="bg-white rounded-xl shadow overflow-hidden">
+  <img src="images/logo3.jpg"
+       alt="Portfolio 1"
+       class="portfolio-img w-full h-40 object-cover"
+       onclick="openLightbox(this.src, this.alt)">
+</div>
+        <div class="bg-white rounded-xl shadow overflow-hidden">
+  <img src="images/ayam.jpg"
+       alt="Portfolio 2"
+       class="portfolio-img w-full h-40 object-cover"
+       onclick="openLightbox(this.src, this.alt)">
+</div>
+        <div class="bg-white rounded-xl shadow overflow-hidden">
+  <img src="images/logo1.png"
+       alt="Portfolio 3"
+       class="portfolio-img w-full h-40 object-cover"
+       onclick="openLightbox(this.src, this.alt)">
+</div>
+        <div class="bg-white rounded-xl shadow overflow-hidden">
+  <img src="images/rgb.jpg"
+       alt="Portfolio 4"
+       class="portfolio-img w-full h-40 object-cover"
+       onclick="openLightbox(this.src, this.alt)">
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 text-center">
+    <h2 class="text-3xl font-bold mb-4">Siap Naikkan Branding Bisnismu?</h2>
+    <p class="text-gray-600 mb-6">Hubungi kami sekarang dan dapatkan desain profesional.</p>
+
+    <a href="https://wa.me/6281234567890?text=Saya%20ingin%20konsultasi%20desain%20grafis"
+       class="bg-indigo-600 text-white px-6 py-3 rounded-full shadow hover:bg-indigo-700 hover:scale-105 hover:shadow-xl transition duration-300">
+       Konsultasi Sekarang
+     </a>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="py-20 bg-white">
+    <div class="max-w-2xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-8">Kontak</h2>
+
+      <form class="space-y-4">
+        <input type="text" placeholder="Nama Anda"
+          class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
+
+        <input type="email" placeholder="Email Anda"
+          class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
+
+        <textarea rows="5" placeholder="Pesan Anda"
+          class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+
+        <button type="submit"
+          class="w-full bg-indigo-600 text-white p-3 rounded-lg hover:bg-indigo-700 transition">
+          Kirim Pesan
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white text-center py-6">
+    <p>© 2026 Jasa Desain Grafis. All rights reserved.</p>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" onclick="closeLightbox(event)">
+    <span id="lightboxClose" onclick="closeLightbox(event, true)">&times;</span>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    // Buka lightbox dengan gambar yang diklik
+    function openLightbox(src, alt) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || 'Portfolio Image';
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Tutup lightbox
+    function closeLightbox(event, forceClose) {
+      // Tutup hanya jika klik di area gelap (bukan gambar) atau tombol close
+      if (forceClose || event.target.id === 'lightbox') {
+        const lightbox = document.getElementById('lightbox');
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Tutup dengan tombol ESC
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const lightbox = document.getElementById('lightbox');
+        if (lightbox.classList.contains('active')) {
+          lightbox.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
